@@ -15,6 +15,9 @@
     "clean:node": "bash scripts/clean.sh node"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.23",
+    "@radix-ui/react-slot": "^1.3.3",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "next": "16.2.12",
     "react": "19.2.4",
@@ -23,6 +26,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
+    "@svgr/webpack": "^8.1.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
@@ -35,6 +39,7 @@
     "jsdom": "^30.0.1",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vite-plugin-svgr": "^5.2.0",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.10"
   }

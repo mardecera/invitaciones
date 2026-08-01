@@ -1,0 +1,91 @@
+@keyframes fade-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.animation-fade[data-state="open"] {
+  animation: fade-enter 200ms ease-out;
+}
+
+.animation-fade[data-state="closed"] {
+  animation: fade-exit 150ms ease-in;
+}
+
+@keyframes in-out-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes in-out-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.animation-in-out[data-state="open"] {
+  animation: in-out-enter 200ms ease-out;
+}
+
+.animation-in-out[data-state="closed"] {
+  animation: in-out-exit 150ms ease-in;
+}
+
+@keyframes pop-enter {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes pop-exit {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+.animation-pop[data-state="open"] {
+  animation: pop-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animation-pop[data-state="closed"] {
+  animation: pop-exit 140ms ease-in;
+}

@@ -1,6 +1,30 @@
 @import "tailwindcss";
+@import "../styles/animations.css";
 
 @theme {
+  /* Base — componentes ui y global (negro, blanco, grises) */
+  --color-base-black: oklch(0.15 0 0);
+  --color-base-white: oklch(1 0 0);
+  --color-base-gray-50: oklch(0.98 0 0);
+  --color-base-gray-100: oklch(0.96 0 0);
+  --color-base-gray-200: oklch(0.92 0 0);
+  --color-base-gray-300: oklch(0.85 0 0);
+  --color-base-gray-400: oklch(0.7 0 0);
+  --color-base-gray-500: oklch(0.55 0 0);
+  --color-base-gray-600: oklch(0.45 0 0);
+  --color-base-gray-700: oklch(0.35 0 0);
+  --color-base-gray-800: oklch(0.25 0 0);
+  --color-base-gray-900: oklch(0.18 0 0);
+
+  --color-base-bg: var(--color-base-gray-50);
+  --color-base-surface: var(--color-base-white);
+  --color-base-border: var(--color-base-gray-300);
+  --color-base-text: var(--color-base-gray-900);
+  --color-base-muted: var(--color-base-gray-500);
+  --color-base-accent: var(--color-base-black);
+  --color-base-inverse: var(--color-base-white);
+
+  /* Dominio quinces / invitaciones — solo componentes y páginas de dominio */
   --color-invitation-bg: oklch(0.97 0.02 350);
   --color-invitation-surface: oklch(0.99 0.015 350);
   --color-invitation-accent: oklch(0.82 0.08 350);
@@ -10,7 +34,7 @@
 }
 
 body {
-  background: var(--color-invitation-bg);
-  color: var(--color-invitation-text);
+  background: var(--color-base-bg);
+  color: var(--color-base-text);
   font-family: var(--font-invitation);
 }

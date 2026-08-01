@@ -1,6 +1,6 @@
 export type InvitacionMetadata = {
-  nombre: string;
-  fecha: Date;
-  lugar: string;
-  mensaje: string;
+  NOMBRE: string;
+  FECHA: Date;
+  LUGAR: string;
+  MENSAJE: string;
 };

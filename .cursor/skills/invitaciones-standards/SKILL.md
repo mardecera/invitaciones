@@ -21,13 +21,15 @@ Aplica este skill en **todo cambio, corrección o desarrollo nuevo** en este rep
 │   ├─ Sí → src/components/ui/<Componente>/
 │   └─ No → ¿Se usa en más de un dominio o es transversal?
 │       ├─ Sí → src/components/global/<Componente>/
-│       └─ No → src/components/<dominio>/components/<Componente>/
+│       └─ No → ¿Pertenece a una invitación concreta?
+│           ├─ Sí → src/components/quinces/<slug-invitacion>/<Componente>/
+│           └─ No → src/components/<dominio>/components/<Componente>/
 ├─ No → ¿Es tipo compartido?
 │   └─ src/types/<dominio>.types.ts
 ├─ No → ¿Es función de negocio reutilizable?
 │   └─ src/utils/<dominio>.utils.ts
 ├─ No → ¿Es constante/copy de un dominio?
-│   └─ src/components/<dominio>/constants/<dominio>.constants.ts
+│   └─ src/constants/<dominio>.constants.ts
 └─ No → ¿Es utilidad técnica transversal (clases, helpers de infra)?
     └─ src/libs/<nombre>.ts
 ```
@@ -38,7 +40,8 @@ Aplica este skill en **todo cambio, corrección o desarrollo nuevo** en este rep
 | ----------- | --------------------------------------------------- | ---------------------------------- |
 | **ui**      | Pieza visual genérica, sin reglas de negocio        | `Button`, `Input`, `Badge`         |
 | **global**  | Compuesto o con lógica, reutilizable entre dominios | `Modal`, `PageHeader`, `Countdown` |
-| **dominio** | Solo aplica a un evento o contexto específico       | `InvitationCard`, `InvitationHero` |
+| **dominio** | Compartido entre invitaciones del mismo tipo        | helpers/utils de quinces           |
+| **invitación** | Solo aplica a una invitación concreta            | `InvitationCard`, `ShareModal` de María Fernanda |
 
 **Dominio:** nombre en minúsculas y singular (`quinces`, `boda`, `bautizo`).
 
@@ -48,6 +51,7 @@ Aplica este skill en **todo cambio, corrección o desarrollo nuevo** en este rep
 src/components/<ubicacion>/<Componente>/
 ├── <Componente>.tsx              # componente (obligatorio)
 ├── <Componente>.types.ts         # tipos/props del componente
+├── <Componente>.variants.ts      # variantes visuales con cva (si aplica)
 ├── <Componente>.helpers.ts       # helpers privados del componente
 ├── <Componente>.constants.ts     # constantes privadas del componente
 └── <Componente>.test.tsx         # test de integración (obligatorio)
@@ -57,18 +61,30 @@ src/components/<ubicacion>/<Componente>/
 
 - **`.tsx`**: solo JSX, composición y props. Sin lógica compleja inline.
 - **`.types.ts`**: props, variantes y tipos locales del componente.
+- **`.variants.ts`**: variantes visuales con `class-variance-authority` (`cva`). Clases base + mapa de variantes. Derivar el tipo de variante con `VariantProps`.
 - **`.helpers.ts`**: funciones puras usadas solo por ese componente.
-- **`.constants.ts`**: strings, clases CSS base, mapas de variantes del componente.
-- Crear `.helpers.ts` o `.constants.ts` **solo si aportan valor**. No archivos vacíos.
+- **`.constants.ts`**: copy, labels, mapas de configuración y valores fijos **no visuales** del componente. **No** guardar clases Tailwind estáticas aquí.
+- Crear `.helpers.ts`, `.variants.ts` o `.constants.ts` **solo si aportan valor**. No archivos vacíos. Un componente puede tener **ambos** `.variants.ts` y `.constants.ts` a la vez cuando aplique.
+
+### `.variants.ts` vs clases directas vs `.constants.ts`
+
+| Caso | Dónde |
+| --- | --- |
+| Props visuales con variantes (`variant`, `size`) | `Componente.variants.ts` con `cva` |
+| Clases estáticas (aunque se repitan) | Directo en el JSX del `.tsx` |
+| Copy, labels, aria-labels, mensajes | `Componente.constants.ts` |
+
+- **No** poner mapas de variantes Tailwind en `.constants.ts`; van en `.variants.ts` con `cva`.
+- **No** extraer clases Tailwind a constantes “por limpieza”; usarlas en el markup.
 
 ### Qué NO va dentro del componente
 
-| Si se reutiliza en…                  | Ubicación                             |
-| ------------------------------------ | ------------------------------------- |
-| Varios componentes del mismo dominio | `src/components/<dominio>/constants/` |
-| Varios dominios o capas              | `src/types/<dominio>.types.ts`        |
-| Lógica de negocio compartida         | `src/utils/<dominio>.utils.ts`        |
-| Utilidad técnica (ej. `cn`, parsers) | `src/libs/`                           |
+| Si se reutiliza en…                  | Ubicación                              |
+| ------------------------------------ | -------------------------------------- |
+| Varios componentes del mismo dominio | `src/constants/<dominio>.constants.ts` |
+| Varios dominios o capas              | `src/types/<dominio>.types.ts`         |
+| Lógica de negocio compartida         | `src/utils/<dominio>.utils.ts`         |
+| Utilidad técnica (ej. `cn`, parsers) | `src/libs/`                            |
 
 ## Tests de integración
 
@@ -89,11 +105,14 @@ Cada componente nuevo o modificado debe incluir/actualizar `<Componente>.test.ts
 
 - Imports con alias `@/` (nunca rutas relativas profundas entre capas).
 - Importar componentes por ruta explícita al archivo: `@/components/ui/Button/Button`.
-- No importar `.helpers.ts`, `.constants.ts` ni `.types.ts` de **otros** componentes.
+- No importar `.helpers.ts`, `.variants.ts`, `.constants.ts` ni `.types.ts` de **otros** componentes.
 - `'use client'` solo cuando el componente use hooks, eventos o APIs del browser.
 - Mantener el diff mínimo; seguir estilo Biome del proyecto.
-- Preferir tokens Tailwind del tema (`invitation-*`) antes de colores hardcodeados.
+- Preferir tokens Tailwind del tema antes de colores hardcodeados:
+  - **ui / global** → `base-*` (negro, blanco, grises)
+  - **dominio / página temática** → tokens del dominio (ej. `invitation-*`)
 - **Usar arrow functions** para componentes, helpers, utils y libs. No usar `function` declarations.
+- **Usar `class-variance-authority` (`cva`)** para variantes visuales de componentes. Definir en `Componente.variants.ts`.
 
 ### Arrow functions (obligatorio)
 
@@ -105,9 +124,11 @@ export const Button = ({ variant = 'primary', ...props }: ButtonProps) => {
   return <button {...props} />
 }
 
-// ✅ Helper / util / lib
-export const getButtonClassName = (variant: ButtonVariant, className?: string) => {
-  return cn(BUTTON_BASE_CLASSES, BUTTON_VARIANTS[variant], className)
+// ✅ Composición de clases en el componente
+export const Button = ({ variant, className, ...props }: ButtonProps) => {
+  return (
+    <button className={cn(buttonVariants({ variant }), className)} {...props} />
+  )
 }
 
 export const formatInvitationDate = (date: Date): string => {
@@ -153,15 +174,16 @@ Si el editor reporta diagnósticos en archivos tocados, revisarlos y corregirlos
 
 ### Qué revisar en clases Tailwind
 
-| Revisión                                                   | Acción                                                                    |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Clase inexistente o typo                                   | Corregir o reemplazar por utilidad válida de Tailwind v4                  |
-| Color/valor hardcodeado (`bg-[#f0a]`, `text-pink-300`)     | Migrar a token del tema (`bg-invitation-*`) en `@theme` si falta          |
-| Clases duplicadas o conflictivas (`p-4 p-2`, `block flex`) | Unificar; usar `cn()` de `@/libs/cn` en clases dinámicas                  |
-| Clases base repetidas en varios componentes                | Extraer a `Componente.constants.ts`                                       |
-| Utilidades deprecadas de v3 (`bg-gradient-*`)              | Usar equivalente v4 (`bg-linear-*`)                                       |
-| `@apply` innecesario                                       | Preferir clases en JSX; reservar `@apply` solo en CSS global justificado  |
-| Clases dinámicas construidas por string (`bg-${color}`)    | Evitar: Tailwind no las detecta; usar mapas explícitos en `.constants.ts` |
+| Revisión                                                   | Acción                                                                   |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Clase inexistente o typo                                   | Corregir o reemplazar por utilidad válida de Tailwind v4                 |
+| Color/valor hardcodeado (`bg-[#f0a]`, `text-pink-300`) | Migrar a token: `base-*` (ui/global) o `invitation-*` (dominio) |
+| Clases duplicadas o conflictivas (`p-4 p-2`, `block flex`) | Unificar; usar `cn()` de `@/libs/cn` en clases dinámicas                 |
+| Clases base repetidas en varios componentes                | Extraer a `Componente.variants.ts` con `cva`                             |
+| Mapas manuales de variantes en `.constants.ts`             | Migrar a `Componente.variants.ts` con `cva`                              |
+| Utilidades deprecadas de v3 (`bg-gradient-*`)              | Usar equivalente v4 (`bg-linear-*`)                                      |
+| `@apply` innecesario                                       | Preferir clases en JSX; reservar `@apply` solo en CSS global justificado |
+| Clases dinámicas construidas por string (`bg-${color}`)    | Evitar: Tailwind no las detecta; usar `cva` en `.variants.ts`            |
 
 ### Tokens del tema (fuente de verdad)
 
@@ -178,17 +200,18 @@ Luego consumir como `bg-invitation-bg`, `text-invitation-accent`, etc.
 
 ### Dónde va cada estilo
 
-| Tipo                            | Ubicación                          |
-| ------------------------------- | ---------------------------------- |
-| Tokens globales del diseño      | `src/app/globals.css` → `@theme`   |
-| Clases base de un componente    | `Componente.constants.ts`          |
-| Composición/variantes dinámicas | `Componente.helpers.ts` con `cn()` |
-| Utilidad técnica de clases      | `src/libs/cn.ts`                   |
+| Tipo                               | Ubicación                          |
+| ---------------------------------- | ---------------------------------- |
+| Tokens globales del diseño         | `src/app/globals.css` → `@theme`   |
+| Variantes visuales (cva)           | `Componente.variants.ts`           |
+| Constantes privadas del componente | `Componente.constants.ts`          |
+| Composición de clases              | `Componente.helpers.ts` con `cn()` |
+| Utilidad técnica de clases         | `src/libs/cn.ts`                   |
 
 ### Corrección de errores comunes
 
 - **`Cannot apply unknown utility class`** → clase typo o token no definido en `@theme`; corregir nombre o agregar token.
-- **Clase no aplica en runtime** → clase dinámica por interpolación; reemplazar por mapa explícito de variantes.
+- **Clase no aplica en runtime** → clase dinámica por interpolación; reemplazar por `cva` en `.variants.ts`.
 - **Conflicto de estilos** → usar `cn()` con `tailwind-merge` en lugar de concatenar strings.
 - **Biome/CSS** → `@import "tailwindcss"` y `@theme` son válidos; no reactivar reglas que los bloqueen.
 
@@ -200,7 +223,9 @@ Copia y completa este checklist:
 - [ ] Ubicación correcta (ui / global / dominio)
 - [ ] Carpeta Componente con archivos necesarios (.tsx, .types, .test)
 - [ ] Lógica compartida extraída a types/utils/constants/libs según alcance
-- [ ] Clases Tailwind revisadas (tokens del tema, sin typos, sin conflictos)
+- [ ] Clases Tailwind revisadas (`base-*` en ui/global; tokens de dominio en páginas/dominio)
+- [ ] Variantes visuales definidas con `cva` en `Componente.variants.ts` (si aplica)
+- [ ] Constantes privadas del componente en `Componente.constants.ts` (si aplica)
 - [ ] Funciones nuevas o tocadas usan arrow functions (no `function`)
 - [ ] Test de integración creado o actualizado
 - [ ] pnpm lint pasa
@@ -220,7 +245,9 @@ Ver [examples.md](examples.md) para referencias reales (`Button`, `InvitationCar
 - ❌ Tipos globales dentro de `Componente.types.ts`
 - ❌ Utilidades técnicas en `src/utils/` (van en `src/libs/`)
 - ❌ Omitir test al agregar o modificar un componente
-- ❌ Colores hardcodeados cuando existe token `invitation-*`
+- ❌ Colores hardcodeados cuando existe token `base-*` o de dominio
+- ❌ Usar `invitation-*` en componentes `ui` o `global` (van con `base-*`)
 - ❌ Clases Tailwind dinámicas por interpolación de strings
 - ❌ Cerrar un cambio de UI sin ejecutar `pnpm lint` y `pnpm build`
+- ❌ Mapas manuales de variantes Tailwind en `.constants.ts` (usar `cva` en `.variants.ts`)
 - ❌ `export function Componente()` o `function helper()` (usar arrow functions)

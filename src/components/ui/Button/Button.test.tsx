@@ -37,4 +37,17 @@ describe("Button", () => {
       screen.getByRole("button", { name: "No disponible" }),
     ).toBeDisabled();
   });
+
+  it("renderiza como elemento hijo cuando asChild es true", () => {
+    render(
+      <Button asChild>
+        <a href="/detalles">Ver detalles</a>
+      </Button>,
+    );
+
+    const link = screen.getByRole("link", { name: "Ver detalles" });
+
+    expect(link).toHaveAttribute("href", "/detalles");
+    expect(link).toHaveClass("rounded-full");
+  });
 });

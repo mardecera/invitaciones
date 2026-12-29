@@ -5,22 +5,17 @@
 </h1>
 
 <p align="center">
-  <a href="https://invitaciones-jet.vercel.app/cumpleanos/base"><strong>Abrir el sobre de Sofía</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://invitaciones-jet.vercel.app/cumpleanos">Ver catálogo</a>
-  &nbsp; · &nbsp;
   <a href="#desarrollo-local">Desarrollo local</a>
+  &nbsp; · &nbsp;
+  <a href="#arquitectura">Arquitectura</a>
+  &nbsp; · &nbsp;
+  <a href="#nuevas-invitaciones">Nuevas invitaciones</a>
+  &nbsp; · &nbsp;
+  <a href="#verificación">Verificación</a>
 </p>
 
-**Plantillas de invitaciones para cumpleaños y quince años.** Cada celebración tiene su propia URL.
-Puedes cambiar los nombres, la fecha y el lugar sin tocar el diseño ni las animaciones.
-
-## Prueba las invitaciones
-
-- **[Sofía cumple 30](https://invitaciones-jet.vercel.app/cumpleanos/base)** — Toca el sello de cera para romperlo y sacar la carta del sobre. Dentro encontrarás la dedicatoria, los pases, el calendario con el día marcado, la ubicación y las ideas de regalo.
-- **[Los quince de María Fernanda](https://invitaciones-jet.vercel.app/maria-fernanda-quinces)** — Consulta la fecha y el lugar. El botón de compartir abre el menú del dispositivo o permite copiar el enlace.
-
-La carta de cumpleaños también se abre con **Enter** o **Espacio**. Si el dispositivo no admite WebGL o tiene activada la preferencia de movimiento reducido, se muestra el contenido sin animación.
+Aplicación de invitaciones digitales con **Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4**.
+Cada página combina los datos de un evento con una plantilla reutilizable. El catálogo define qué rutas se enlazan desde la interfaz.
 
 ## Desarrollo local
 
@@ -33,29 +28,33 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abre [localhost:3000](http://localhost:3000) o entra directamente al [sobre de cumpleaños](http://localhost:3000/cumpleanos/base).
+El servidor de desarrollo usa Turbopack y escucha por defecto en [localhost:3000](http://localhost:3000).
 
-## Crea una invitación con el modelo base
+## Arquitectura
 
-Por ejemplo, para publicar `/cumpleanos/lucia` sin modificar la invitación de Sofía:
+- **[Rutas](./src/app).** Las páginas de servidor importan los datos, definen los metadatos y componen la plantilla. Un grupo como `(quinces)` permite compartir un `layout.tsx` sin añadir un segmento a la URL.
+- **[Datos](./src/constants).** Cada evento tiene un archivo `*.constants.ts` con un objeto que satisface `InvitationData` o `BirthdayData`. Los [tipos compartidos](./src/types/invitacion.types.ts) definen el contrato entre los datos y la plantilla.
+- **[Componentes](./src/components).** Los modelos viven en `<dominio>/<modelo>/` y reciben los datos por props. Usa `<dominio>/components/` para piezas compartidas dentro de una categoría, `global/` para componentes transversales y `ui/` para elementos genéricos.
+- **[Estilos](./src/app/globals.css).** Define los tokens compartidos en `@theme`. Mantén los módulos CSS específicos junto al componente que los utiliza.
 
-1. **Datos.** Copia [cumpleanos-base.constants.ts](./src/constants/cumpleanos-base.constants.ts) a `src/constants/cumpleanos-lucia.constants.ts`. Conserva la exportación `birthday` y cambia los valores. Usa la fecha `AAAA-MM-DD` y la hora `HH:mm` locales del evento.
-2. **Página.** Copia [la página base](./src/app/cumpleanos/base/page.tsx) a `src/app/cumpleanos/lucia/page.tsx`. Cambia el origen de la importación de `birthday` a `@/constants/cumpleanos-lucia.constants`. El título, el sobre y el calendario se actualizan con esos datos.
-3. **Catálogo opcional.** Para mostrar un botón en `/cumpleanos`, añade `{ label: "Cumpleaños de Lucía", href: "/cumpleanos/lucia" }` a `birthdayCatalog.models` en [catalogo.constants.ts](./src/constants/catalogo.constants.ts). Si solo compartirás el enlace, omite este paso. También puedes quitar `footer` y sus importaciones de la página.
-4. **Prueba.** Adapta la [prueba del modelo base](./src/app/cumpleanos/base/page.test.tsx) a la nueva ruta. Comprueba los destinatarios, los pases y la fecha antes de compartirla.
+### Renderizado y animaciones
+
+Limita `'use client'` a los componentes que requieren estado, eventos o APIs del navegador.
+En la [página base](./src/app/cumpleanos/base/page.tsx), `BirthdayDetails` se renderiza en el servidor y se pasa como `children` a `BirthdayInvitation`.
+
+[useBirthdayEnvelope](./src/components/cumpleanos/base/BirthdayInvitation/useBirthdayEnvelope.ts) carga la escena de Three.js y GSAP mediante `import()` y libera sus recursos al terminar o desmontar el componente. Si falta WebGL 2 o se solicita movimiento reducido, omite la carga de la escena.
+
+## Nuevas invitaciones
+
+Si solo cambia el contenido, reutiliza la plantilla existente. Para añadir `/cumpleanos/lucia`:
+
+1. Crea `src/constants/cumpleanos-lucia.constants.ts` a partir de los [datos base](./src/constants/cumpleanos-base.constants.ts). Conserva `satisfies BirthdayData` y usa la fecha `AAAA-MM-DD` y la hora `HH:mm` locales del evento.
+2. Crea `src/app/cumpleanos/lucia/page.tsx` a partir de la página base e importa `birthday` desde `@/constants/cumpleanos-lucia.constants`.
+3. Para incluir la ruta en el catálogo, añade `{ label: "Cumpleaños de Lucía", href: "/cumpleanos/lucia" }` a `birthdayCatalog.models` en [catalogo.constants.ts](./src/constants/catalogo.constants.ts).
+4. Añade una [prueba de integración](./src/app/cumpleanos/base/page.test.tsx) junto a la página. Si el diseño es nuevo, crea su carpeta en `src/components/cumpleanos/` y coloca cada `*.test.tsx` junto a su componente.
 
 > [!IMPORTANT]
-> Una invitación fuera del catálogo sigue siendo pública. El código de este repositorio también es público: usa datos ficticios en los ejemplos y no subas información privada de tus invitados.
-
-## Cómo está organizado
-
-El proyecto usa **Next.js 16** con App Router, **React 19**, **TypeScript** y **Tailwind CSS 4**.
-
-- [Rutas y páginas](./src/app): las páginas de servidor combinan datos y componentes. Los grupos entre paréntesis, como `(quinces)`, comparten un diseño sin añadir segmentos a la URL.
-- [Datos](./src/constants) y [tipos](./src/types/invitacion.types.ts): cada evento tiene su propio contenido. El catálogo solo contiene etiquetas y rutas. Las fechas se formatean en [date.utils.ts](./src/utils/date.utils.ts).
-- [Componentes](./src/components): cada modelo vive en `<dominio>/<modelo>/`. Las piezas genéricas están en `ui/` y los componentes compartidos entre dominios, en `global/`.
-- [Sobre interactivo](./src/components/cumpleanos/base/BirthdayInvitation): Three.js dibuja los fragmentos de cera y el confeti. GSAP sincroniza la ruptura, la solapa y la salida de la carta. La escena se carga bajo demanda y se libera al terminar.
-- [Estilos](./src/app/globals.css): colores y tipografías compartidos. Los estilos específicos y las pruebas de cada componente viven junto a él.
+> El catálogo controla la navegación, no el acceso. Tanto el repositorio como las rutas sin listar son públicos. Usa datos ficticios en los ejemplos.
 
 ## Verificación
 
@@ -64,3 +63,5 @@ pnpm lint      # Formato y análisis estático con Biome
 pnpm build     # Compilación de producción y comprobación de tipos
 pnpm test:run  # Pruebas con Vitest y Testing Library
 ```
+
+Durante el desarrollo, `pnpm test` ejecuta Vitest en modo interactivo. Para limitar la ejecución a un modelo, usa `pnpm test:run src/components/cumpleanos/base`.

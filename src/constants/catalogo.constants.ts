@@ -3,7 +3,10 @@ export const birthdayCatalog = {
   label: "Cumpleaños",
   href: "/cumpleanos",
   title: "Modelos de cumpleaños",
-  models: [{ label: "Ejemplo base", href: "/cumpleanos/base" }],
+  models: [
+    { label: "Ejemplo base", href: "/cumpleanos/base" },
+    { label: "Princesa", href: "/cumpleanos/princesa" },
+  ],
 } as const;
 
 export const quinceCatalog = {

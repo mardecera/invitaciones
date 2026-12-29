@@ -1,0 +1,1 @@
+export const PRINCESS_OPENING_MS = 1500;

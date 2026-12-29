@@ -13,4 +13,5 @@ export type BirthdayData = InvitationData & {
   passes: number;
   address: string;
   gifts: readonly string[];
+  dressCode?: string;
 };

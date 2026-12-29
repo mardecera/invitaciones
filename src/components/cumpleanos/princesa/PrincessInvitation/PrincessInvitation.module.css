@@ -1,0 +1,22 @@
+.letterReveal {
+  animation: princess-letter-in 1.5s ease forwards;
+}
+
+@keyframes princess-letter-in {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterReveal {
+    animation: none;
+  }
+}

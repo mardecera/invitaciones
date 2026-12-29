@@ -89,3 +89,60 @@
 .animation-pop[data-state="closed"] {
   animation: pop-exit 140ms ease-in;
 }
+
+@keyframes princess-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.princess-reveal {
+  opacity: 0;
+  transform: translateY(0.4rem);
+}
+
+article[data-reveal] .princess-reveal {
+  animation: princess-reveal 0.55s ease forwards;
+}
+
+article[data-reveal] .princess-reveal:nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(4) {
+  animation-delay: 0.44s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(5) {
+  animation-delay: 0.56s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(6) {
+  animation-delay: 0.68s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(7) {
+  animation-delay: 0.8s;
+}
+
+article[data-reveal] .princess-reveal:nth-child(8) {
+  animation-delay: 0.92s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .princess-reveal,
+  article[data-reveal] .princess-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

@@ -36,12 +36,12 @@ Aplica este skill en **todo cambio, corrección o desarrollo nuevo** en este rep
 
 ### Definiciones
 
-| Categoría   | Criterio                                            | Ejemplo                            |
-| ----------- | --------------------------------------------------- | ---------------------------------- |
-| **ui**      | Pieza visual genérica, sin reglas de negocio        | `Button`, `Input`, `Badge`         |
-| **global**  | Compuesto o con lógica, reutilizable entre dominios | `Modal`, `PageHeader`, `Countdown` |
-| **dominio** | Compartido entre invitaciones del mismo tipo        | helpers/utils de quinces           |
-| **invitación** | Solo aplica a una invitación concreta            | `InvitationCard`, `ShareModal` de María Fernanda |
+| Categoría      | Criterio                                            | Ejemplo                                        |
+| -------------- | --------------------------------------------------- | ---------------------------------------------- |
+| **ui**         | Pieza visual genérica, sin reglas de negocio        | `Button`, `Input`, `Badge`                     |
+| **global**     | Compuesto o con lógica, reutilizable entre dominios | `Modal`, `PageHeader`, `Countdown`             |
+| **dominio**    | Compartido entre invitaciones del mismo tipo        | helpers/utils de quinces                       |
+| **invitación** | Solo aplica a una invitación concreta               | `InvitationCard`, `ShareModal` del modelo base |
 
 **Dominio:** nombre en minúsculas y singular (`quinces`, `boda`, `bautizo`).
 
@@ -68,11 +68,11 @@ src/components/<ubicacion>/<Componente>/
 
 ### `.variants.ts` vs clases directas vs `.constants.ts`
 
-| Caso | Dónde |
-| --- | --- |
+| Caso                                             | Dónde                              |
+| ------------------------------------------------ | ---------------------------------- |
 | Props visuales con variantes (`variant`, `size`) | `Componente.variants.ts` con `cva` |
-| Clases estáticas (aunque se repitan) | Directo en el JSX del `.tsx` |
-| Copy, labels, aria-labels, mensajes | `Componente.constants.ts` |
+| Clases estáticas (aunque se repitan)             | Directo en el JSX del `.tsx`       |
+| Copy, labels, aria-labels, mensajes              | `Componente.constants.ts`          |
 
 - **No** poner mapas de variantes Tailwind en `.constants.ts`; van en `.variants.ts` con `cva`.
 - **No** extraer clases Tailwind a constantes “por limpieza”; usarlas en el markup.
@@ -146,11 +146,11 @@ export function formatInvitationDate(date: Date) { ... }
 **Páginas y layouts de Next.js:** usar arrow function y exportar por separado si hace falta `default`:
 
 ```tsx
-const MariaFernandaQuincePage = () => {
+const QuinceBasePage = () => {
 	return <main>...</main>
 }
 
-export default MariaFernandaQuincePage
+export default QuinceBasePage
 ```
 
 **Al tocar código existente** con `function`, convertirlo a arrow function dentro del mismo cambio.
@@ -177,7 +177,7 @@ Si el editor reporta diagnósticos en archivos tocados, revisarlos y corregirlos
 | Revisión                                                   | Acción                                                                   |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Clase inexistente o typo                                   | Corregir o reemplazar por utilidad válida de Tailwind v4                 |
-| Color/valor hardcodeado (`bg-[#f0a]`, `text-pink-300`) | Migrar a token: `base-*` (ui/global) o `invitation-*` (dominio) |
+| Color/valor hardcodeado (`bg-[#f0a]`, `text-pink-300`)     | Migrar a token: `base-*` (ui/global) o `invitation-*` (dominio)          |
 | Clases duplicadas o conflictivas (`p-4 p-2`, `block flex`) | Unificar; usar `cn()` de `@/libs/cn` en clases dinámicas                 |
 | Clases base repetidas en varios componentes                | Extraer a `Componente.variants.ts` con `cva`                             |
 | Mapas manuales de variantes en `.constants.ts`             | Migrar a `Componente.variants.ts` con `cva`                              |

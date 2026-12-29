@@ -6,4 +6,11 @@ export const birthdayCatalog = {
   models: [{ label: "Ejemplo base", href: "/cumpleanos/base" }],
 } as const;
 
-export const publicCatalogs = [birthdayCatalog];
+export const quinceCatalog = {
+  label: "Quince años",
+  href: "/quinces",
+  title: "Modelos de quince años",
+  models: [{ label: "Ejemplo base", href: "/quinces/base" }],
+} as const;
+
+export const publicCatalogs = [birthdayCatalog, quinceCatalog];

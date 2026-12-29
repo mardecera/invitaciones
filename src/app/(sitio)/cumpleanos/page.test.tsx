@@ -21,7 +21,7 @@ it("muestra un acceso directo por modelo sin vistas previas", () => {
     );
   }
   expect(
-    within(models).getByRole("link", { name: "Ejemplo base" }),
+    within(models).getByRole("link", { name: /Ejemplo base/ }),
   ).toHaveAttribute("href", "/cumpleanos/base");
   expect(container.querySelector("img, canvas")).toBeNull();
   expect(

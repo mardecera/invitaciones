@@ -12,7 +12,7 @@ describe("InvitationHero", () => {
   });
 
   it("muestra el subtítulo por defecto", () => {
-    render(<InvitationHero name="María Fernanda" />);
+    render(<InvitationHero name="Valentina" />);
 
     expect(screen.getByText("Mis quince años")).toBeInTheDocument();
   });

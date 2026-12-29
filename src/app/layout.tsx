@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Invitaciones",
-  description: "Invitaciones digitales para eventos especiales",
+  title: {
+    default: "Umbral",
+    template: "%s · Umbral",
+  },
+  description:
+    "Galería de invitaciones digitales para explorar modelos de evento.",
 };
 
 type RootLayoutProps = {

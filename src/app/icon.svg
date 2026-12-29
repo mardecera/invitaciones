@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Umbral">
+  <rect width="32" height="32" rx="7" fill="#f3f0ea" />
+  <path
+    fill="#25232c"
+    fill-rule="evenodd"
+    d="M7 25V9c0-1.1.9-2 2-2h14a2 2 0 0 1 2 2v16H7Zm4-14v12h10V11H11Z"
+  />
+</svg>

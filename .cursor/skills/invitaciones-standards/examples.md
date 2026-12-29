@@ -19,7 +19,7 @@ src/components/ui/Button/
 ## InvitationCard (invitación específica)
 
 ```
-src/components/quinces/maria-fernanda-quinces/InvitationCard/
+src/components/quinces/base/InvitationCard/
 ├── InvitationCard.tsx
 ├── InvitationCard.types.ts
 ├── InvitationCard.helpers.ts
@@ -27,14 +27,14 @@ src/components/quinces/maria-fernanda-quinces/InvitationCard/
 ```
 
 - Clases Tailwind estáticas → directo en el JSX
-- Datos del evento → `src/constants/maria-fernanda-quince.constants.ts`
+- Datos del evento → `src/constants/quinces-base.constants.ts`
 - Tipo compartido → `src/types/invitacion.types.ts`
 - Formateo de fecha → `src/utils/date.utils.ts`
 - Componentes de una invitación concreta → `src/components/quinces/<slug-invitacion>/`
 
 ## InvitationHero (invitación específica)
 
-Misma estructura que `InvitationCard` en `src/components/quinces/maria-fernanda-quinces/InvitationHero/`.
+Misma estructura que `InvitationCard` en `src/components/quinces/base/InvitationHero/`.
 
 - Subtítulo por defecto y clases → en el `.tsx` (no extraer clases a constants)
 - `InvitationHero.variants.ts` → solo si adopta props con variantes visuales (`cva`)
@@ -44,26 +44,26 @@ El nombre llega por props desde la página.
 ## Página que compone componentes
 
 ```tsx
-// src/app/(invitaciones)/(quinces)/maria-fernanda-quinces/page.tsx
+// src/app/(invitaciones)/quinces/base/page.tsx
 import { Button } from "@/components/ui/Button/Button"
-import { InvitationCard } from "@/components/quinces/maria-fernanda-quinces/InvitationCard/InvitationCard"
-import { InvitationHero } from "@/components/quinces/maria-fernanda-quinces/InvitationHero/InvitationHero"
-import { MARIA_FERNANDA_QUINCE } from "@/constants/quinces.constants"
+import { InvitationCard } from "@/components/quinces/base/InvitationCard/InvitationCard"
+import { InvitationHero } from "@/components/quinces/base/InvitationHero/InvitationHero"
+import { quince } from "@/constants/quinces-base.constants"
 ```
 
 La página orquesta; no contiene lógica de presentación ni estilos complejos.
 
 ```tsx
-const MariaFernandaQuincePage = () => {
+const QuinceBasePage = () => {
 	return (
 		<main className="flex flex-1 flex-col gap-8">
-			<InvitationHero nombre={MARIA_FERNANDA_QUINCE.nombre} />
-			<InvitationCard invitacion={MARIA_FERNANDA_QUINCE} />
+			<InvitationHero name={quince.name} />
+			<InvitationCard invitation={quince} />
 		</main>
 	)
 }
 
-export default MariaFernandaQuincePage
+export default QuinceBasePage
 ```
 
 ## Arrow functions — ejemplos
@@ -89,9 +89,9 @@ import { InvitationHero } from "./InvitationHero"
 
 describe("InvitationHero", () => {
 	it("muestra el nombre del festejado", () => {
-		render(<InvitationHero nombre="María Fernanda" />)
+		render(<InvitationHero name="Valentina" />)
 		expect(
-			screen.getByRole("heading", { name: "María Fernanda" }),
+			screen.getByRole("heading", { name: "Valentina" }),
 		).toBeInTheDocument()
 	})
 })

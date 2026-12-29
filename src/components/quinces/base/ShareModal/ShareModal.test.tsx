@@ -9,7 +9,7 @@ describe("ShareModal", () => {
       <ShareModal
         open
         onClose={vi.fn()}
-        url="https://example.com/maria-fernanda-quinces"
+        url="https://example.com/quinces/base"
       />,
     );
 
@@ -20,7 +20,7 @@ describe("ShareModal", () => {
       screen.getByText("Copia el enlace para compartirlo en tus redes."),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("https://example.com/maria-fernanda-quinces"),
+      screen.getByText("https://example.com/quinces/base"),
     ).toBeInTheDocument();
   });
 
@@ -29,7 +29,7 @@ describe("ShareModal", () => {
       <ShareModal
         open={false}
         onClose={vi.fn()}
-        url="https://example.com/maria-fernanda-quinces"
+        url="https://example.com/quinces/base"
       />,
     );
 
@@ -46,7 +46,7 @@ describe("ShareModal", () => {
       <ShareModal
         open
         onClose={handleClose}
-        url="https://example.com/maria-fernanda-quinces"
+        url="https://example.com/quinces/base"
       />,
     );
 

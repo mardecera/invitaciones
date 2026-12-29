@@ -24,6 +24,15 @@
   --color-base-accent: var(--color-base-black);
   --color-base-inverse: var(--color-base-white);
 
+  /* Sitio Umbral — portada, catálogos y 404 */
+  --color-site-bg: oklch(0.965 0.008 85);
+  --color-site-surface: oklch(0.995 0.004 85);
+  --color-site-text: oklch(0.24 0.02 265);
+  --color-site-muted: oklch(0.52 0.02 265);
+  --color-site-border: oklch(0.88 0.012 85);
+  --color-site-accent: oklch(0.32 0.03 265);
+  --font-site: var(--font-site-sans, ui-sans-serif, system-ui, sans-serif);
+
   /* Dominio quinces / invitaciones — solo componentes y páginas de dominio */
   --color-invitation-bg: oklch(0.97 0.02 350);
   --color-invitation-surface: oklch(0.99 0.015 350);
@@ -47,8 +56,12 @@
     repeating-linear-gradient(90deg, transparent 0 30px, #ae372d09 30px 60px);
 }
 
-body {
-  background: var(--color-base-bg);
-  color: var(--color-base-text);
+.invitation-type {
   font-family: var(--font-invitation);
+}
+
+body {
+  background: var(--color-site-bg);
+  color: var(--color-site-text);
+  font-family: var(--font-site);
 }

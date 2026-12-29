@@ -31,6 +31,20 @@
   --color-invitation-text: oklch(0.35 0.04 350);
   --color-invitation-muted: oklch(0.55 0.04 350);
   --font-invitation: "Georgia", "Times New Roman", serif;
+
+  --color-birthday-paper: #fff9eb;
+  --color-birthday-blush: #f9e1d6;
+  --color-birthday-ink: #58261f;
+  --color-birthday-coral: #ae372d;
+  --color-birthday-gold: #b38134;
+  --shadow-birthday: 0 2px 3px #73322126, 0 16px 36px -10px #78301c47;
+}
+
+.birthday-table {
+  background-color: var(--color-birthday-blush);
+  background-image:
+    radial-gradient(ellipse at top, #fff9eb99, transparent 80%),
+    repeating-linear-gradient(90deg, transparent 0 30px, #ae372d09 30px 60px);
 }
 
 body {

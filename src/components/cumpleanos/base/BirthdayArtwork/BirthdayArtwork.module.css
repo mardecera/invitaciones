@@ -1,0 +1,119 @@
+.envelope {
+  --paper: url("/cumpleanos/papel.png");
+  --edge: polygon(0 0, 100% 0, 53% 59%, 51% 60.5%, 49% 60.5%, 47% 59%);
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.back,
+.pocket,
+.flap {
+  position: absolute;
+  inset: 0;
+  translate: 0 calc(var(--drop, 0) * 105%);
+  opacity: var(--shell-opacity, 1);
+}
+
+.back {
+  background: linear-gradient(#ad7154, #daae8b);
+  box-shadow:
+    var(--shadow-birthday),
+    0 3px 0 #c69b72;
+}
+
+.pocket {
+  z-index: 3;
+  overflow: hidden;
+  background: linear-gradient(110deg, #eed5b6, #dab795 48%, #f1dcbf);
+  clip-path: polygon(0 0, 50% 51%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+  filter: drop-shadow(0 2px 1px #75391444) drop-shadow(0 6px 7px #58261f24);
+  z-index: var(--flap-layer, 4);
+  transform-origin: top;
+  transform: perspective(1800px) rotateX(var(--fold-angle, 0deg));
+}
+
+.fold,
+.fold::before,
+.flap::before,
+.trim,
+.trim::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.fold {
+  filter: drop-shadow(0 -2px 3px #75391445);
+}
+
+.fold::before {
+  background: linear-gradient(160deg, #e3c49d, #fff4db);
+  clip-path: polygon(0 100%, 49% 44%, 51% 44%, 100% 100%);
+}
+
+.flap::before,
+.trim,
+.trim::after {
+  clip-path: var(--edge);
+}
+
+.flap::before {
+  background: #f6e0ba;
+}
+
+.trim {
+  background: linear-gradient(
+    110deg,
+    #a56822,
+    #ffeda8 25%,
+    #a96f26 51%,
+    #fddd8d 75%,
+    #aa712a
+  );
+  inset: 0 2.5% 3.5%;
+}
+
+.trim::after {
+  background: linear-gradient(155deg, #fff9e8 12%, #f4deb9 62%);
+  inset: 0 0.8% 1.2%;
+}
+
+.back::after,
+.pocket::after,
+.flap::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--paper) repeat;
+  background-size: 160px;
+  mix-blend-mode: multiply;
+  opacity: 0.12;
+}
+
+.flap::after {
+  clip-path: var(--edge);
+}
+
+.recipient {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 9%;
+  font-size: 5.6cqw;
+  color: var(--color-birthday-ink);
+  font-style: italic;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  width: 23%;
+  aspect-ratio: 1;
+  left: 38.5%;
+  top: 37.75%;
+  opacity: var(--seal-opacity, 1);
+  filter: drop-shadow(1px 4px 3px #5c210e77);
+}

@@ -1,0 +1,21 @@
+.letter {
+  /* La hoja empieza dentro del bolsillo y termina a la altura del margen superior. */
+  --distance: max(0px, 50dvh - 3.75rem - 100cqw / 3);
+  --seat: calc(4cqw + 70cqw * min(0.22, var(--drop, 0)));
+  --progress: var(--lift, 0);
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 2;
+  transform-origin: top;
+  transform: translateY(
+      calc(
+        var(--seat) *
+        (1 - var(--progress)) -
+        var(--distance) *
+        var(--progress)
+      )
+    )
+    scale(calc(0.9 + var(--progress) * 0.1));
+  clip-path: inset(0 0 max(0px, 100% - 60cqw - 100dvh * var(--progress)) 0);
+}

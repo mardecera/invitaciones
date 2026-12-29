@@ -4,15 +4,15 @@ import { InvitationHero } from "./InvitationHero";
 
 describe("InvitationHero", () => {
   it("muestra el nombre del festejado", () => {
-    render(<InvitationHero />);
+    render(<InvitationHero name="Valentina" />);
 
     expect(
-      screen.getByRole("heading", { name: "María Fernanda" }),
+      screen.getByRole("heading", { name: "Valentina" }),
     ).toBeInTheDocument();
   });
 
   it("muestra el subtítulo por defecto", () => {
-    render(<InvitationHero />);
+    render(<InvitationHero name="María Fernanda" />);
 
     expect(screen.getByText("Mis quince años")).toBeInTheDocument();
   });

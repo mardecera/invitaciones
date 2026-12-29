@@ -1,10 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { mariaFernanda } from "@/constants/maria-fernanda-quince.constants";
 import { InvitationCard } from "./InvitationCard";
 
 describe("InvitationCard", () => {
   it("muestra el mensaje de la invitación", () => {
-    render(<InvitationCard />);
+    render(<InvitationCard invitation={mariaFernanda} />);
 
     expect(
       screen.getByText(
@@ -14,17 +15,22 @@ describe("InvitationCard", () => {
   });
 
   it("muestra la fecha del evento", () => {
-    render(<InvitationCard />);
+    render(<InvitationCard invitation={mariaFernanda} />);
 
     expect(screen.getByText("Fecha")).toBeInTheDocument();
-    expect(screen.getByText(/\d{1,2}\/\d{1,2}\/\d{4}/)).toBeInTheDocument();
+    expect(screen.getByText(/12\/0?9\/2026/)).toHaveAttribute(
+      "datetime",
+      "2026-09-12T18:00",
+    );
   });
 
   it("muestra el lugar del evento", () => {
-    render(<InvitationCard />);
+    render(
+      <InvitationCard
+        invitation={{ ...mariaFernanda, venue: "Casa del Lago" }}
+      />,
+    );
 
-    expect(
-      screen.getByText("Salón Jardín Real, Ciudad de México"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Casa del Lago")).toBeInTheDocument();
   });
 });

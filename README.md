@@ -5,6 +5,15 @@
 </h1>
 
 <p align="center">
+  <a href="https://nextjs.org/docs"><img alt="Next.js" src="https://img.shields.io/github/package-json/dependency-version/mardecera/invitaciones/next?style=flat-square&amp;label=Next.js&amp;logo=nextdotjs&amp;logoColor=white&amp;color=8C3029&amp;labelColor=492923"></a>
+  <a href="https://react.dev/"><img alt="React" src="https://img.shields.io/github/package-json/dependency-version/mardecera/invitaciones/react?style=flat-square&amp;label=React&amp;logo=react&amp;logoColor=white&amp;color=8C3029&amp;labelColor=492923"></a>
+  <a href="https://www.typescriptlang.org/docs/"><img alt="TypeScript" src="https://img.shields.io/github/package-json/dependency-version/mardecera/invitaciones/dev/typescript?style=flat-square&amp;label=TypeScript&amp;logo=typescript&amp;logoColor=white&amp;color=8C3029&amp;labelColor=492923"></a>
+  <a href="https://tailwindcss.com/docs"><img alt="Tailwind CSS" src="https://img.shields.io/github/package-json/dependency-version/mardecera/invitaciones/dev/tailwindcss?style=flat-square&amp;label=Tailwind%20CSS&amp;logo=tailwindcss&amp;logoColor=white&amp;color=8C3029&amp;labelColor=492923"></a>
+  <a href="https://threejs.org/docs/"><img alt="Three.js" src="https://img.shields.io/github/package-json/dependency-version/mardecera/invitaciones/three?style=flat-square&amp;label=Three.js&amp;logo=threedotjs&amp;logoColor=white&amp;color=8C3029&amp;labelColor=492923"></a>
+  <a href="https://gsap.com/docs/v3/"><img alt="GSAP" src="https://img.shields.io/github/package-json/dependency-version/mardecera/invitaciones/gsap?style=flat-square&amp;label=GSAP&amp;logo=gsap&amp;logoColor=white&amp;color=8C3029&amp;labelColor=492923"></a>
+</p>
+
+<p align="center">
   <a href="#desarrollo-local">Desarrollo local</a>
   &nbsp; · &nbsp;
   <a href="#arquitectura">Arquitectura</a>
@@ -14,7 +23,7 @@
   <a href="#verificación">Verificación</a>
 </p>
 
-Aplicación de invitaciones digitales con **Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4**.
+Aplicación de invitaciones digitales con **Next.js (App Router)**.
 Cada página combina los datos de un evento con una plantilla reutilizable. El catálogo define qué rutas se enlazan desde la interfaz.
 
 ## Desarrollo local
